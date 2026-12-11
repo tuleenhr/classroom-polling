@@ -1,0 +1,14 @@
+Django
+channels
+daphne
+django-cors-headers
+djangorestframework
+djangorestframework-simplejwt
+psycopg[binary]
+asgiref
+PyJWT
+pytz
+sqlparse
+python-dotenv
+better-profanity
+coverage

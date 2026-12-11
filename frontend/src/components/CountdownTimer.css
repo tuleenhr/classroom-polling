@@ -1,0 +1,15 @@
+.countdown-timer {
+	font-size: 32px;
+	font-weight: bold;
+	text-align: center;
+	color: #000;
+}
+
+.countdown-timer.warning {
+	color: #dc3545;
+}
+
+.timer-digits {
+    font-family: monospace;
+    letter-spacing: 2px;
+}

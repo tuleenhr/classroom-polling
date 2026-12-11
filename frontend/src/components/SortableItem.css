@@ -1,0 +1,56 @@
+.sortableItem {
+    background-color: var(--color-card);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    touch-action: none;
+    border: 1px solid var(--color-border);
+    transition: box-shadow 0.2s, transform 0.15s;
+    cursor: grab;
+}
+
+.sortableItem:active {
+    cursor: grabbing;
+    box-shadow: var(--shadow-md);
+    transform: scale(1.02);
+}
+
+.sortableItem input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sortableItem-input {
+  flex: 1;
+  padding: 8px;
+  font-size: 16px;
+}
+
+.sortableItem-remove {
+  padding: 5px 10px;
+}
+
+.sortableItem-display {
+  flex: 1;
+  padding: 12px;
+  font-size: 16px;
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: grab;
+  margin-bottom: 8px;
+  user-select: none;
+}
+
+.sortableItem-display-disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}

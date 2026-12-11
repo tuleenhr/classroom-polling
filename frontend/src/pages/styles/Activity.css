@@ -1,0 +1,267 @@
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.activity-meta {
+  font-size: 14px;
+}
+
+.activity-meta p {
+  margin: 0;
+}
+
+.activity-meta-secondary {
+  margin-top: 4px;
+}
+
+.activity-meta-value {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.activity-section {
+  margin-bottom: 24px;
+}
+
+.activity-section-primary {
+  border: 1px solid var(--color-primary);
+}
+
+.activity-info-card {
+  background: var(--color-card-alt);
+}
+
+.activity-field-label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.activity-small-text {
+  font-size: 14px;
+}
+
+.activity-caption {
+  font-size: 12px;
+}
+
+.activity-fit-button {
+  width: fit-content;
+}
+
+.activity-collaborators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.activity-collaborator-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background-color: var(--color-card-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.activity-collaborator-remove {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: #335;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+}
+
+.activity-collaborator-remove:hover {
+  background: transparent;
+  transform: none;
+}
+
+.activity-search-results {
+  margin-top: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.activity-search-result {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.activity-search-result:last-child {
+  border-bottom: none;
+}
+
+.activity-search-result:hover {
+  transform: none;
+}
+
+.activity-success-message {
+  margin: 0;
+  color: var(--color-accent-mint-hover);
+  font-weight: 600;
+}
+
+.activity-error-message {
+  color: var(--color-danger-hover);
+}
+
+.activity-page-error {
+  margin-bottom: 16px;
+}
+
+.activity-identifier {
+  font-size: 14px;
+}
+
+.activity-subsection {
+  background: var(--color-card-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.activity-code-textarea {
+  font-family: monospace;
+  min-height: 150px;
+}
+
+.activity-option-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.activity-option-input {
+  flex: 1;
+}
+
+.activity-option-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.activity-compact-button {
+  padding: 0.4rem 0.8rem;
+  font-size: 14px;
+}
+
+.activity-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.activity-form-error {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.activity-questions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.activity-questions-header h3 {
+  margin: 0;
+}
+
+.activity-question-card {
+  margin-bottom: 0;
+}
+
+.activity-question-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.activity-question-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activity-question-title,
+.activity-question-meta,
+.activity-question-answer,
+.activity-question-label {
+  margin: 5px 0;
+}
+
+.activity-question-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.activity-question-meta {
+  font-size: 0.875rem;
+}
+
+.activity-question-answer,
+.activity-question-label,
+.activity-question-correct-option {
+  font-weight: 600;
+}
+
+.activity-question-list {
+  margin: 5px 0;
+  padding-left: 20px;
+}
+
+.activity-question-list li {
+  list-style: disc;
+  margin: 5px 0;
+}
+
+.activity-question-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 1rem;
+}
+
+.activity-icon-button {
+  padding: 0.4rem 0.6rem;
+}
+
+.activity-action-button {
+  padding: 0.4rem 0.8rem;
+}
+
+@media screen and (max-width: 768px) {
+  .activity-header,
+  .activity-question-layout,
+  .activity-question-actions,
+  .activity-option-row,
+  .activity-questions-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .activity-question-actions {
+    margin-left: 0;
+  }
+}

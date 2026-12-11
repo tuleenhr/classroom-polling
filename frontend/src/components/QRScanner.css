@@ -1,0 +1,46 @@
+.qr-scanner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.qr-scanner-modal {
+  background: #222;
+  padding: 20px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.qr-scanner-title {
+  color: white;
+  margin-bottom: 20px;
+}
+
+.qr-scanner-reader {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.qr-scanner-close {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.qr-scanner-close:hover {
+  background-color: #ff2a2a;
+}

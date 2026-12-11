@@ -1,0 +1,496 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 5 /Kids [ 4 0 R 6 0 R 8 0 R 10 0 R 12 0 R ] >>
+endobj
+3 0 obj
+<< /Length 1684 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+15 TL
+(# Developer's Manual) Tj
+T*
+() Tj
+T*
+(## Overview) Tj
+T*
+() Tj
+T*
+(This project is an interactive polling system with:) Tj
+T*
+() Tj
+T*
+(- a Django backend in `backend/`) Tj
+T*
+(- a React + Vite frontend in `frontend/`) Tj
+T*
+(- a PostgreSQL database managed locally for development and assessment) Tj
+T*
+() Tj
+T*
+(The submission is intended to be assessed on the canonical Nix marking platform:) Tj
+T*
+() Tj
+T*
+(- system: `x86_64-linux`) Tj
+T*
+(- package manager: `Nix` with flakes enabled) Tj
+T*
+(- dependency set pinned through `flake.lock`) Tj
+T*
+() Tj
+T*
+(The authoritative workflow for installation, configuration, execution, and testing is the ) Tj
+T*
+(Nix workflow documented below.) Tj
+T*
+() Tj
+T*
+(## Repository Layout) Tj
+T*
+() Tj
+T*
+(- `backend/`: Django project, API apps, backend tests) Tj
+T*
+(- `frontend/`: React application, Vitest tests) Tj
+T*
+(- `flake.nix`: Nix flake entrypoints for init, run, tests, and seed) Tj
+T*
+(- `flake.lock`: pinned Nix dependencies for reproducible builds) Tj
+T*
+(- `docker-compose.yml`: optional legacy local workflow, not the primary assessment route) Tj
+T*
+() Tj
+T*
+(## Required Nix Entry Points) Tj
+T*
+() Tj
+T*
+(Markers should run the following commands from the repository root:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(nix run .#init) Tj
+T*
+(nix run .#tests) Tj
+T*
+(nix run .#run) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(### 1. Initialisation) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(nix run .#init) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(This command:) Tj
+T*
+() Tj
+T*
+(- installs frontend dependencies) Tj
+T*
+(- creates and starts a local PostgreSQL instance under `.nix-state/`) Tj
+T*
+(- configures the application database and user) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 3 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 1436 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+15 TL
+(- applies Django migrations) Tj
+T*
+(- seeds realistic demo data for assessment) Tj
+T*
+() Tj
+T*
+(Seed credentials created by this step:) Tj
+T*
+() Tj
+T*
+(- `marker_teacher / markerpass123`) Tj
+T*
+(- `seed_host_1` to `seed_host_5` with password `seedpass123`) Tj
+T*
+() Tj
+T*
+(### 2. Run the Application) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(nix run .#run) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(This command starts both services and prints the access URLs.) Tj
+T*
+() Tj
+T*
+(Expected access points:) Tj
+T*
+() Tj
+T*
+(- frontend: `http://127.0.0.1:5173`) Tj
+T*
+(- backend: `http://127.0.0.1:8000`) Tj
+T*
+() Tj
+T*
+(Use `Ctrl + C` to stop the application.) Tj
+T*
+() Tj
+T*
+(### 3. Run Tests and Coverage) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(nix run .#tests) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(This command runs all automated tests non-interactively and writes coverage reports to:) Tj
+T*
+() Tj
+T*
+(- backend XML: `./coverage/backend/coverage.xml`) Tj
+T*
+(- backend HTML: `./coverage/backend/html/index.html`) Tj
+T*
+(- frontend HTML: `./coverage/frontend/index.html`) Tj
+T*
+(- frontend LCOV: `./coverage/frontend/lcov.info`) Tj
+T*
+() Tj
+T*
+(## Optional Nix Entry Points) Tj
+T*
+() Tj
+T*
+(### Development Shell) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(nix develop) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(This prints the available Nix entrypoints and drops the user into a shell with the required ) Tj
+T*
+(development tools.) Tj
+T*
+() Tj
+T*
+(### Seed Refresh) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 5 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 1384 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+15 TL
+() Tj
+T*
+(```bash) Tj
+T*
+(nix run .#seed) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(This re-runs the deterministic seed step and refreshes the demo accounts and public ) Tj
+T*
+(activities.) Tj
+T*
+() Tj
+T*
+(### Unseed) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(nix run .#unseed) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(This removes:) Tj
+T*
+() Tj
+T*
+(- the deterministic demo users) Tj
+T*
+(- seeded public activities) Tj
+T*
+(- live session data) Tj
+T*
+(- participant records) Tj
+T*
+(- response records) Tj
+T*
+() Tj
+T*
+(After this command completes, reseeding can be performed immediately with:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(nix run .#seed) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(## Configuration Notes) Tj
+T*
+() Tj
+T*
+(The Nix workflow configures the following local runtime values automatically:) Tj
+T*
+() Tj
+T*
+(- PostgreSQL host: `127.0.0.1`) Tj
+T*
+(- PostgreSQL port: `55432`) Tj
+T*
+(- database name: `polling_db_fresh`) Tj
+T*
+(- database user: `polling_user`) Tj
+T*
+(- database password: `polling_password`) Tj
+T*
+(- frontend API base URL: `http://127.0.0.1:8000`) Tj
+T*
+() Tj
+T*
+(No additional manual environment configuration should be required when the Nix entrypoints ) Tj
+T*
+(are used from the repository root.) Tj
+T*
+() Tj
+T*
+(## Troubleshooting) Tj
+T*
+() Tj
+T*
+(If any of the required commands fail, check the following:) Tj
+T*
+() Tj
+T*
+(### 1. Run from the repository root) Tj
+T*
+() Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 7 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 1518 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+15 TL
+(All Nix commands assume they are executed from the repository root containing `flake.nix`.) Tj
+T*
+() Tj
+T*
+(### 2. Remove stale local Nix state) Tj
+T*
+() Tj
+T*
+(If a previous PostgreSQL state is corrupted or partially initialised, remove the local state) Tj
+T*
+( and rerun initialisation:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(rm -rf .nix-state coverage) Tj
+T*
+(nix run .#init) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(### 3. Port conflicts) Tj
+T*
+() Tj
+T*
+(The project uses:) Tj
+T*
+() Tj
+T*
+(- backend: `8000`) Tj
+T*
+(- frontend: `5173`) Tj
+T*
+(- local PostgreSQL: `55432`) Tj
+T*
+() Tj
+T*
+(If these ports are already in use, stop the conflicting processes and rerun the Nix command.) Tj
+T*
+() Tj
+T*
+(### 4. Frontend dependencies changed) Tj
+T*
+() Tj
+T*
+(If the frontend lock state changed and there are local inconsistencies, remove the local ) Tj
+T*
+(dependency directory and rerun:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(rm -rf frontend/node_modules) Tj
+T*
+(nix run .#init) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(### 5. Lock file integrity) Tj
+T*
+() Tj
+T*
+(The repository must include a committed `flake.lock`. Markers should assess exactly the ) Tj
+T*
+(pinned dependency versions in that file.) Tj
+T*
+() Tj
+T*
+(## Legacy Docker Workflow) Tj
+T*
+() Tj
+T*
+(Docker is available only as a convenience workflow for local development and is not the ) Tj
+T*
+(primary submission interface.) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(docker compose up --build) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Expected access points for Docker:) Tj
+T*
+() Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 9 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 562 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+15 TL
+(- frontend: `http://localhost:5173`) Tj
+T*
+(- backend: `http://localhost:8000`) Tj
+T*
+() Tj
+T*
+(## Final Notes for Markers) Tj
+T*
+() Tj
+T*
+(- the Nix workflow is the authoritative workflow for assessment) Tj
+T*
+(- no manual database seeding is required beyond `nix run .#init`) Tj
+T*
+(- no extra services are expected to be installed outside Nix) Tj
+T*
+(- if `nix run .#tests` succeeds, all automated backend and frontend tests have completed ) Tj
+T*
+(non-interactively and coverage artifacts should exist under `./coverage/`) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 11 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+13 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000170 00000 n 
+0000001906 00000 n 
+0000002032 00000 n 
+0000003520 00000 n 
+0000003646 00000 n 
+0000005082 00000 n 
+0000005208 00000 n 
+0000006778 00000 n 
+0000006905 00000 n 
+0000007519 00000 n 
+0000007647 00000 n 
+trailer
+<< /Size 14 /Root 13 0 R >>
+startxref
+7697
+%%EOF

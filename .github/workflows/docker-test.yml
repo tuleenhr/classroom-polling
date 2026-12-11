@@ -1,0 +1,43 @@
+name: Docker Build Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Start Docker Compose
+        run: |
+          echo "Starting container"
+          docker compose up -d --build
+
+      - name: Wait for startup
+        run: |
+          echo "Sleeping for 30 seconds to let the database and servers initialize..."      
+          sleep 30
+
+      - name: Check if containers are running
+        run: |
+          docker compose ps -a
+
+      - name: Test frontend connectivity
+        run: |
+          echo "Pinging frontend..."
+          curl --fail http://localhost:5173 || exit 1
+
+      - name: Test backend connectivity
+        run: |
+          echo "Pinging backend..."
+          curl --fail http://localhost:8000/api/health/ || exit 1
+
+      - name: Show logs if something failed
+        if: failure()
+        run: |
+          docker compose logs

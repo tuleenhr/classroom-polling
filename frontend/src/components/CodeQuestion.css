@@ -1,0 +1,20 @@
+/* The main box holding the code */
+.code-block-container {
+  margin-top: 12px;
+  background-color: #2D2B3D;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  box-shadow: var(--shadow-sm);
+}
+
+/* The small header bar (e.g. "python") */
+.code-block-header {
+  background-color: #3A3750;
+  color: var(--color-text-light);
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  text-transform: lowercase;
+  border-bottom: 1px solid #4A4660;
+}

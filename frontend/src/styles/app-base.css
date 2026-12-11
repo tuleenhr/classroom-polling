@@ -1,0 +1,428 @@
+/* ================================================================
+   MAIN LAYOUT
+   ================================================================ */
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.side-bar {
+  height: 100%;
+  width: 15%;
+  min-width: 210px;
+  left: 0;
+  background: var(--color-sidebar);
+  position: relative;
+  padding: 24px 24px;
+  transition: all 0.4s ease;
+  border-right: 1px solid var(--color-border);
+  box-shadow: 2px 0 12px rgba(74, 68, 88, 0.04);
+}
+
+.side-bar ul {
+  padding: 0;
+}
+
+.side-bar ul li {
+  list-style-type: none;
+  margin: 6px 0;
+}
+
+.side-bar ul li a {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.side-bar ul li a:hover,
+.side-bar ul li a.active {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-sm);
+  transform: translateX(3px);
+}
+
+.page-grid {
+  flex: 1;
+  padding: 32px 36px;
+  overflow: auto;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ================================================================
+   RESPONSE HISTORY PAGE
+   ================================================================ */
+.response {
+  display: flex;
+  justify-content: space-between;
+  background: var(--color-card);
+  margin: 10px 0;
+  padding: 14px 18px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+
+.response:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.response-session {
+  background: var(--color-accent-rose);
+  text-align: center;
+  border-radius: var(--radius-xl);
+  padding: 6px 16px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.more-btn {
+  background: var(--color-accent-lavender);
+  color: var(--color-text);
+  border-radius: 40px;
+  font-weight: 700;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.more-btn:hover {
+  background: var(--color-sidebar-hover);
+}
+
+ul {
+  padding: 0;
+}
+
+ul li {
+  list-style-type: none;
+  margin: 8px 0;
+}
+
+.head {
+  display: flex;
+  border-bottom: 3px solid var(--color-border);
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.session-box {
+  text-align: center;
+  padding: 24px;
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.response-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page {
+  max-width: 800px;
+}
+
+.response-history {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.response-history-select {
+  width: auto;
+}
+
+.response-history-divider {
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+.response-history-status {
+  text-align: center;
+}
+
+.response-history-empty-card {
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* ================================================================
+   FORMS & INPUTS
+   ================================================================ */
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.95em;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--color-text);
+}
+
+.form-input {
+  width: 100%;
+  height: 48px;
+  background: var(--color-input-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0 16px;
+  font-size: 1em;
+  color: var(--color-text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-accent-lavender);
+  box-shadow: 0 0 0 3px rgba(200, 184, 224, 0.25);
+}
+
+.form-input::placeholder {
+  color: var(--color-text-light);
+}
+
+.form-control,
+.input-field {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 1em;
+  background: var(--color-input-bg);
+  color: var(--color-text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus,
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-accent-lavender);
+  box-shadow: 0 0 0 3px rgba(200, 184, 224, 0.25);
+}
+
+.code-input {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  min-height: 120px;
+  resize: vertical;
+}
+
+.toggle-btn {
+  margin-bottom: 15px;
+  cursor: pointer;
+  padding: 8px 16px;
+  background: var(--color-accent-gold);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  border: none;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.toggle-btn:hover {
+  background: #EDD490;
+}
+
+/* ================================================================
+   AUTH PAGES (Login / Register)
+   ================================================================ */
+.login-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 48px 36px;
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
+  margin-top: 40px;
+}
+
+.login-title {
+  font-size: 2.2em;
+  font-weight: 700;
+  margin-bottom: 32px;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.login-btn {
+  display: inline-block;
+  background: var(--color-accent-rose);
+  color: var(--color-text);
+  font-size: 1.1em;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-xl);
+  padding: 12px 48px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+  box-shadow: var(--shadow-sm);
+}
+
+.login-btn:hover {
+  background: var(--color-accent-rose-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.create-account-link {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--color-primary-dark);
+  font-size: 1em;
+  cursor: pointer;
+  padding: 0;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.status {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-card-alt);
+  color: var(--color-text-muted);
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.status-error {
+  color: var(--color-danger-hover);
+}
+
+.auth-submit-button {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+
+.auth-choice-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.auth-choice-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-xl);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.auth-choice-status-ok {
+  background-color: var(--color-success);
+}
+
+.auth-choice-status-error {
+  background-color: var(--color-danger);
+}
+
+/* ================================================================
+   NOT FOUND
+   ================================================================ */
+.not-found {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.not-found h1 {
+  font-size: 6em;
+  color: var(--color-accent-lavender);
+  margin-bottom: 0;
+}
+
+.not-found p {
+  font-size: 1.2em;
+  color: var(--color-text-muted);
+}
+
+/* ================================================================
+   AUTH CHOICE PAGE
+   ================================================================ */
+.auth-choice {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.auth-choice h1 {
+  margin-bottom: 8px;
+}
+
+.auth-choice p {
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.action-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.action-row button {
+  padding: 14px 36px;
+  font-size: 1.05em;
+  border-radius: var(--radius-md);
+}
+
+.action-row button:first-child {
+  background: var(--color-accent-mint);
+}
+
+.action-row button:first-child:hover {
+  background: var(--color-accent-mint-hover);
+}
+
+.action-row button:last-child {
+  background: var(--color-accent-rose);
+}
+
+.action-row button:last-child:hover {
+  background: var(--color-accent-rose-hover);
+}

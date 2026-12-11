@@ -1,0 +1,105 @@
+/* ================================================================
+   UTILITY
+   ================================================================ */
+.flex-row   { display: flex; flex-direction: row; }
+.flex-col   { display: flex; flex-direction: column; }
+.gap-sm     { gap: 8px; }
+.gap-md     { gap: 14px; }
+.gap-lg     { gap: 20px; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center  { justify-content: center; }
+.flex-wrap { flex-wrap: wrap; }
+.text-center { text-align: center; }
+.text-danger { color: var(--color-danger-hover); }
+.text-success { color: var(--color-accent-mint-hover); }
+.text-muted { color: var(--color-text-muted); }
+.text-large { font-size: 1.125rem; }
+.mt-sm { margin-top: 8px; }
+.mt-md { margin-top: 16px; }
+.mt-lg { margin-top: 24px; }
+.mt-xl { margin-top: 32px; }
+.mb-none { margin-bottom: 0; }
+.mb-sm { margin-bottom: 8px; }
+.mb-md { margin-bottom: 16px; }
+.mb-lg { margin-bottom: 24px; }
+.w-full { width: 100%; }
+
+.align-center { align-items: center; }
+.space-between { justify-content: space-between; }
+
+.error-text {
+  color: var(--color-danger-hover);
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+
+/* ================================================================
+   SCROLLBAR
+   ================================================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-light);
+}
+
+/* ================================================================
+   MOBILE NAVIGATION (HAMBURGER MENU)
+   ================================================================ */
+.menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+  background: var(--color-sidebar);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  cursor: pointer;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 2000;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+@media screen and (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .side-bar {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    width: 260px;
+    z-index: 1000;
+    height: 100vh;
+    background: var(--color-sidebar);
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .side-bar.open {
+    left: 0;
+  }
+
+  .page-grid {
+    padding-top: 80px;
+    width: 100%;
+  }
+
+  .app {
+    flex-direction: column;
+  }
+}
